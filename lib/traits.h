@@ -79,6 +79,8 @@ IsKeyValueContainer(QHash)
 IsKeyValueContainer(QMultiHash)
 IsKeyValueContainerX(std::map, StdMap)
 IsKeyValueContainerX(std::multimap, StdMultiMap)
+IsKeyValueContainerX(std::unordered_map, StdUnorderedMap)
+IsKeyValueContainerX(std::unordered_multimap, StdUnorderedMultiMap)
 
     // clang-format on
 

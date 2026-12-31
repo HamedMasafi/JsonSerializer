@@ -42,7 +42,7 @@ QJsonValue pairToJson(const QPair<First, Second> &v)
     return o;
 }
 
-template<typename T, typename ItemType = IsQList<T>::ItemType>
+template<typename T, typename ItemType = typename IsQList<T>::ItemType>
 QList<ItemType> jsonToList(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -53,7 +53,7 @@ QList<ItemType> jsonToList(const QJsonValue &v)
         ret << fromJson<ItemType>(item);
     return ret;
 }
-template<typename T, typename ItemType = IsQList<T>::ItemType>
+template<typename T, typename ItemType = typename IsQList<T>::ItemType>
 QJsonValue listToJson(const QList<ItemType> &v)
 {
     QJsonArray result;
@@ -64,7 +64,7 @@ QJsonValue listToJson(const QList<ItemType> &v)
     return result;
 }
 
-template<typename T, typename ItemType = IsQVector<T>::ItemType>
+template<typename T, typename ItemType = typename IsQVector<T>::ItemType>
 QVector<ItemType> jsonToVector(const QJsonValue &v)
 {
     return jsonToList<T>(v);
@@ -75,7 +75,7 @@ QJsonValue vectorToJson(const QVector<T> &v)
     return listToJson(v);
 }
 
-template<typename T, typename ItemType = IsQQueue<T>::ItemType>
+template<typename T, typename ItemType = typename IsQQueue<T>::ItemType>
 QQueue<ItemType> jsonToQueue(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -95,7 +95,7 @@ QJsonValue queueToJson(const QQueue<T> &v)
     return result;
 }
 
-template<typename T, typename ItemType = IsQStack<T>::ItemType>
+template<typename T, typename ItemType = typename IsQStack<T>::ItemType>
 QStack<ItemType> jsonToStack(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -115,7 +115,7 @@ QJsonValue stackToJson(const QStack<T> &v)
     return result;
 }
 
-template<typename T, typename ItemType = IsQSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsQSet<T>::ItemType>
 QSet<ItemType> jsonToSet(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -127,7 +127,7 @@ QSet<ItemType> jsonToSet(const QJsonValue &v)
         ret.insert(fromJson<ItemType>(item));
     return ret;
 }
-template<typename T, typename ItemType = IsQSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsQSet<T>::ItemType>
 QJsonValue setToJson(const QSet<ItemType> &v)
 {
     QJsonArray result;
@@ -136,7 +136,7 @@ QJsonValue setToJson(const QSet<ItemType> &v)
     return result;
 }
 
-template<typename T, typename KeyType = IsQMap<T>::KeyType, typename ValueType = IsQMap<T>::ValueType>
+template<typename T, typename KeyType = typename IsQMap<T>::KeyType, typename ValueType = typename IsQMap<T>::ValueType>
 QMap<KeyType, ValueType> jsonToMap(const QJsonValue &v)
 {
     QMap<KeyType, ValueType> map;
@@ -146,7 +146,7 @@ QMap<KeyType, ValueType> jsonToMap(const QJsonValue &v)
             if constexpr (std::is_same_v<KeyType, QString>)
                 map.insert(it.key(), fromJson<ValueType>(it.value()));
             else
-                map.insert(QString::fromStdString(it.key()), fromJson<ValueType>(it.value()));
+                map.insert(fromJson<KeyType>(it.key()), fromJson<ValueType>(it.value()));
         }
     } else {
         auto arr = v.toArray();
@@ -157,7 +157,7 @@ QMap<KeyType, ValueType> jsonToMap(const QJsonValue &v)
     }
     return map;
 }
-template<typename T, typename KeyType = IsQMap<T>::KeyType, typename ValueType = IsQMap<T>::ValueType>
+template<typename T, typename KeyType = typename IsQMap<T>::KeyType, typename ValueType = typename IsQMap<T>::ValueType>
 QJsonValue mapToJson(const QMap<KeyType, ValueType> &v)
 {
     if constexpr (IsString<KeyType>::value) {
@@ -310,7 +310,7 @@ QJsonValue hashToJson(const QHash<KeyType, ValueType> &v)
 // ==================== Sequential Containers ====================
 
 // std::vector
-template<typename T, typename ItemType = IsStdVector<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdVector<T>::ItemType>
 std::vector<ItemType> jsonToStdVector(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -331,7 +331,8 @@ QJsonValue stdVectorToJson(const std::vector<T> &v)
     return result;
 }
 
-template<typename T, typename ItemType = IsStdArray<T>::ItemType, std::size_t Size = IsStdArray<T>::Size>
+//std::array
+template<typename T, typename ItemType = typename IsStdArray<T>::ItemType, std::size_t Size = IsStdArray<T>::Size>
 std::array<ItemType, Size> jsonToStdArray(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -354,7 +355,7 @@ QJsonValue stdArrayToJson(const std::array<T, Size> &v)
 }
 
 // std::list
-template<typename T, typename ItemType = IsStdList<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdList<T>::ItemType>
 std::list<ItemType> jsonToStdList(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -376,7 +377,7 @@ QJsonValue stdListToJson(const std::list<T> &v)
 }
 
 // std::deque
-template<typename T, typename ItemType = IsStdDeque<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdDeque<T>::ItemType>
 std::deque<ItemType> jsonToStdDeque(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -400,7 +401,7 @@ QJsonValue stdDequeToJson(const std::deque<T> &v)
 // ==================== Set Containers ====================
 
 // std::set
-template<typename T, typename ItemType = IsStdSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdSet<T>::ItemType>
 std::set<ItemType> jsonToStdSet(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -411,7 +412,7 @@ std::set<ItemType> jsonToStdSet(const QJsonValue &v)
         ret.insert(fromJson<ItemType>(item));
     return ret;
 }
-template<typename T, typename ItemType = IsStdSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdSet<T>::ItemType>
 QJsonValue stdSetToJson(const std::set<ItemType> &v)
 {
     QJsonArray result;
@@ -421,7 +422,7 @@ QJsonValue stdSetToJson(const std::set<ItemType> &v)
 }
 
 // std::multiset
-template<typename T, typename ItemType = IsStdMultiSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdMultiSet<T>::ItemType>
 std::multiset<ItemType> jsonToStdMultiSet(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -432,7 +433,7 @@ std::multiset<ItemType> jsonToStdMultiSet(const QJsonValue &v)
         ret.insert(fromJson<ItemType>(item));
     return ret;
 }
-template<typename T, typename ItemType = IsStdMultiSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdMultiSet<T>::ItemType>
 QJsonValue stdMultiSetToJson(const std::multiset<ItemType> &v)
 {
     QJsonArray result;
@@ -442,7 +443,7 @@ QJsonValue stdMultiSetToJson(const std::multiset<ItemType> &v)
 }
 
 // std::unordered_set
-template<typename T, typename ItemType = IsStdUnorderedSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdUnorderedSet<T>::ItemType>
 std::unordered_set<ItemType> jsonToStdUnorderedSet(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -454,7 +455,7 @@ std::unordered_set<ItemType> jsonToStdUnorderedSet(const QJsonValue &v)
         ret.insert(fromJson<ItemType>(item));
     return ret;
 }
-template<typename T, typename ItemType = IsStdUnorderedSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdUnorderedSet<T>::ItemType>
 QJsonValue stdUnorderedSetToJson(const std::unordered_set<ItemType> &v)
 {
     QJsonArray result;
@@ -464,7 +465,7 @@ QJsonValue stdUnorderedSetToJson(const std::unordered_set<ItemType> &v)
 }
 
 // std::unordered_multiset
-template<typename T, typename ItemType = IsStdUnorderedMultiSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdUnorderedMultiSet<T>::ItemType>
 std::unordered_multiset<ItemType> jsonToStdUnorderedMultiSet(const QJsonValue &v)
 {
     if (!v.isArray())
@@ -476,7 +477,7 @@ std::unordered_multiset<ItemType> jsonToStdUnorderedMultiSet(const QJsonValue &v
         ret.insert(fromJson<ItemType>(item));
     return ret;
 }
-template<typename T, typename ItemType = IsStdUnorderedMultiSet<T>::ItemType>
+template<typename T, typename ItemType = typename IsStdUnorderedMultiSet<T>::ItemType>
 QJsonValue stdUnorderedMultiSetToJson(const std::unordered_multiset<ItemType> &v)
 {
     QJsonArray result;
