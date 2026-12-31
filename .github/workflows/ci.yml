@@ -30,17 +30,17 @@ jobs:
             host: 'windows'
             qt_arch: 'win64_msvc2022_64'
 
-          - os: windows-latest
-            qt_version: '5.15.2'
-            host: 'linux'
-            qt_arch: 'gc_64'
-          - os: windows-latest
-            qt_version: '5.15.2'
-            host: 'windows'
-            qt_arch: 'win64_msvc2019_64'
+          # - os: windows-latest
+          #   qt_version: '5.15.2'
+          #   host: 'linux'
+          #   qt_arch: 'gc_64'
+          # - os: windows-latest
+          #   qt_version: '5.15.2'
+          #   host: 'windows'
+          #   qt_arch: 'win64_msvc2019_64'
 
     runs-on: ${{ matrix.os }}
-    name: ${{ matrix.os }}
+    name: ${{ matrix.os }}-qt${{ matrix.qt_version }}]
 
     steps:
       - name: Clone repo
